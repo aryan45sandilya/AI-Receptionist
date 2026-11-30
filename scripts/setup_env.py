@@ -1,4 +1,4 @@
-"""Interactive helper used by setup.ps1 and setup.sh.
+"""Interactive helper used by scripts/setup.ps1 and setup.sh.
 
     python -m scripts.setup_env deps     # print the dependencies from pyproject.toml
     python -m scripts.setup_env env      # ask for your API keys and write .env

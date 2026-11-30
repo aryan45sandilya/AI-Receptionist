@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One-step setup for macOS / Linux:  ./setup.sh
+# One-step setup for macOS / Linux:  ./scripts/setup.sh
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 step() { printf '\n==> %s\n' "$1"; }
 
