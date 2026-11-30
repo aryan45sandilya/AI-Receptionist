@@ -1,6 +1,7 @@
-# One-step setup for Windows (PowerShell):  ./setup.ps1
+# One-step setup for Windows (PowerShell):  ./scripts/setup.ps1
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $projectRoot
 
 function Step($text) { Write-Host "`n==> $text" -ForegroundColor Cyan }
 
@@ -17,7 +18,7 @@ $pyExtra = @($py | Select-Object -Skip 1)
 
 Step "Creating virtual environment (.venv)"
 if (-not (Test-Path ".venv")) { & $py[0] @pyExtra -m venv .venv }
-$venvPy = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+$venvPy = Join-Path $projectRoot ".venv\Scripts\python.exe"
 
 Step "Installing dependencies"
 & $venvPy -m pip install --upgrade pip --quiet

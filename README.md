@@ -82,13 +82,13 @@ Your keys are written to a local `.env` file, which is git-ignored. Never commit
 Windows (PowerShell):
 
 ```powershell
-./setup.ps1
+./scripts/setup.ps1
 ```
 
 macOS / Linux:
 
 ```bash
-./setup.sh
+./scripts/setup.sh
 ```
 
 The script creates the virtual environment, installs dependencies, asks for your keys, writes `.env`, applies the
@@ -186,3 +186,7 @@ frontend/   React dashboard
 scripts/    seeding, smoke tests, Twilio and voice helpers
 tests/      unit and database tests
 ```
+
+## File organization
+
+All setup and maintenance helpers are in `scripts/`. From the repository root use `bash scripts/setup.sh` on macOS/Linux or `.\scripts\setup.ps1` on Windows. Backend, frontend and tests retain their existing boundaries.
