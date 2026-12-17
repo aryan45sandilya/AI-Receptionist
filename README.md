@@ -190,3 +190,7 @@ tests/      unit and database tests
 ## File organization
 
 All setup and maintenance helpers are in `scripts/`. From the repository root use `bash scripts/setup.sh` on macOS/Linux or `.\scripts\setup.ps1` on Windows. Backend, frontend and tests retain their existing boundaries.
+
+## Walkthrough and local checks
+
+Use the browser demo for voice interaction and the database-backed tests for booking concurrency. See the [code walkthrough](docs/voice-turn.md) and [local verification guide](docs/voice-turn-checks.md).
