@@ -122,15 +122,29 @@ npm run dev
 
 ## Manual setup
 
-Prefer to do it by hand? The script does exactly this.
+Run these commands from the repository root. Both versions use the virtual environment Python directly. The configuration step prompts for the database and provider settings. Use a development database before applying migrations or seeding demo data.
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv .venv
+$venvPython = ".\.venv\Scripts\python.exe"
+$deps = & $venvPython -m scripts.setup_env deps
+& $venvPython -m pip install $deps
+& $venvPython -m scripts.setup_env env
+& $venvPython -m alembic upgrade head
+& $venvPython -m scripts.seed_demo
+```
+
+**macOS or Linux:**
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
-python -m scripts.setup_env deps > requirements.txt && pip install -r requirements.txt
-cp .env.example .env          # then fill in your keys (or: python -m scripts.setup_env env)
-alembic upgrade head
-python -m scripts.seed_demo
+python3 -m venv .venv
+.venv/bin/python -m scripts.setup_env deps > .venv/requirements.txt
+.venv/bin/python -m pip install -r .venv/requirements.txt
+.venv/bin/python -m scripts.setup_env env
+.venv/bin/python -m alembic upgrade head
+.venv/bin/python -m scripts.seed_demo
 ```
 
 ### Configuration
