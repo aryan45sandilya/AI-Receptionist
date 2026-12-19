@@ -208,3 +208,9 @@ All setup and maintenance helpers are in `scripts/`. From the repository root us
 ## Walkthrough and local checks
 
 Use the browser demo for voice interaction and the database-backed tests for booking concurrency. See the [code walkthrough](docs/voice-turn.md) and [local verification guide](docs/voice-turn-checks.md).
+
+## Speech provider selection
+
+`STT_PROVIDER` and `TTS_PROVIDER` can be selected independently. In `auto` mode the app selects Deepgram when a Deepgram key is configured and Groq otherwise. Selecting `deepgram` explicitly requires a Deepgram key. Use the explicit values when comparing providers so an environment change cannot silently change the comparison.
+
+When reporting voice latency, record the selected speech providers and the language model separately. The provider selection rules are in the [settings module](backend/app/config.py).
